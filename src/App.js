@@ -382,7 +382,7 @@ export default function App() {
   const onCorrect = (opt) => {
     setScore(s => s + 1);
     setDone(true);
-    if (level.type === "mcq") runAction(opt?.action);
+    if (level.type === "mcq") runAction(opt?.value !== undefined ? { type: opt.action, value: opt.value } : opt?.action);
     else runAction(level.action);
   };
 
